@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "goonblock",
+	"version": "${version}",
+	"name": "GoonBlock",
+	"description": "Hypixel Skyblock helper - ported to Fabric 26.2",
+	"authors": ["nejcgo"],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/goonblock/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"nejcgo.goonblock.GoonBlock"
+		],
+		"client": [
+			"nejcgo.goonblock.client.GoonBlockClient"
+		]
+	},
+	"mixins": [
+		"goonblock.mixins.json",
+		{
+			"config": "goonblock.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

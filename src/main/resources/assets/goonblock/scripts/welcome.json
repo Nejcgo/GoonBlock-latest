@@ -1,0 +1,44 @@
+[
+  {
+    "sprite": "goonyWelcome.png",
+    "name": "???",
+    "text": "Oh, welcome! Are you new to GoonBlock?",
+    "sound": "GOONY"
+  },
+  {
+    "sprite": "goonyNeutral.png",
+    "name": "???",
+    "text": "§6Great! §fLet's get you started with the mod. I'll guide you through everything!",
+    "sound": "GOONY"
+  },
+  {
+    "sprite": "goonyNeutralTalking.png",
+    "name": "Goony",
+    "text": "So, for starters, my name is§d Gwendolyn...§f or you could just call me§o Goony...§r",
+    "sound": "GOONY"
+  },
+  {
+    "sprite": "goonyChad.png",
+    "name": "Goony",
+    "text": "GoonBlock will improve your Skyblock experience like no mod ever has before. Just imagine it:§o 5 more harp songs to suffer through, and...",
+    "sound": "GOONY"
+  },
+  {
+    "sprite": "goonyShiftyTalking.png",
+    "name": "Goony",
+    "text": "Well... maybe I shouldn't spoil it.",
+    "sound": "GOONY"
+  },
+  {
+    "sprite": "goonyNeutral.png",
+    "name": "Goony",
+    "text": "How the mod is now, everything but the really§c insane§f stuff is enabled. To change this, use /goon to change your config.",
+    "sound": "GOONY"
+  },
+  {
+    "sprite": "goonyChadTalking.png",
+    "name": "Goony",
+    "text": "So yeah,§d happy gooning~ ♥",
+    "sound": "GOONY"
+  }
+]

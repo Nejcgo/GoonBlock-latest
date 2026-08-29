@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "nejcgo.goonblock.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"refmap": "goonblock.refmap.json",
+	"mixins": [
+		"ExampleMixin"
+	],
+	"client": [
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
