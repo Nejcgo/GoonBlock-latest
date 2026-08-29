@@ -56,14 +56,14 @@ public class DatingMenuScreen extends Screen {
                 "§7Affection: §d" + hearts + "§7/§d10 §c❤",
                 "§7Heart events every §d2 §7hearts.");
 
-        // 10 hearts don't fit one chest row (9 slots) -> two centered rows of 5
-        for (int i = 0; i < 10; i++) {
-            boolean full = i < hearts;
-            int slot = i < 5 ? 10 + i : 19 + (i - 5);
-            slots[slot] = stack(new ItemStack(full ? Blocks.STAINED_GLASS_PANE.red() : Blocks.STAINED_GLASS_PANE.white()),
+        // slots 10-16: 7 visible hearts, scaled from 0-10
+        int filled = Math.round(hearts * 7f / 10f);   // or Math.min(hearts, 7) if you prefer 1:1 up to 7
+        for (int i = 0; i < 7; i++) {
+            boolean full = i < filled;
+            slots[10 + i] = stack(
+                    new ItemStack(full ? Blocks.STAINED_GLASS_PANE.red() : Blocks.STAINED_GLASS_PANE.white()),
                     (full ? "§c❤" : "§7♡") + " Heart " + (i + 1),
-                    full ? "§7Earned" : "§7Not yet earned",
-                    "§7" + (i + 1) * 2 + " hearts unlocks an event");
+                    full ? "§7Earned" : "§7Not yet earned");
         }
 
         slots[28] = stack(new ItemStack(Items.OAK_SIGN), "§eTalk",
