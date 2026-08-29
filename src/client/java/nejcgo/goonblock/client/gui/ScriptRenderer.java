@@ -97,7 +97,7 @@ public class ScriptRenderer extends Screen {
                     // Split via font: use Component.literal and then render each FormattedCharSequence - keep § handling via raw string fallback
                     var lines = this.font.split(Component.literal(toRender), 264);
                     if (lines.isEmpty()) {
-                        // fallback: render raw string without split (ensures text appears at least as single line)
+                        // fallback
                         graphics.text(this.font, toRender, (int) tx, (int) ty, color, true);
                     } else {
                         for (var line : lines) {
@@ -109,7 +109,7 @@ public class ScriptRenderer extends Screen {
                 if (isPageFinished) {
                     int hintAlpha = 150 + (int) (50 * Math.sin(System.currentTimeMillis() / 300.0));
                     int hintColor = (hintAlpha << 24) | 0xAAAAAA;
-                    graphics.text(this.font, Component.literal("§7[Click to continue]"), (this.width - textBoxWidth) / 2 + 250, this.height / 2 + 160, hintColor, false);
+                    graphics.text(this.font, Component.literal("§7[Click to continue]"), this.width / 2, this.height / 2 + 160, hintColor, false);
                 }
                 // Debug: if fullTextForPage is null, show error
                 if (fullTextForPage == null) {

@@ -1,0 +1,29 @@
+#!/bin/bash
+set -e  # Exit immediately if any command fails (e.g., if the build fails)
+
+cd "$(dirname "$0")"
+
+MODS_DIR="/home/nejcgo/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances/Skyblocker Modpack - Hypixel Skyblock/minecraft/mods"
+
+echo "==> Running gradle build..."
+./gradlew build
+
+JAR_FILE=$(find build/libs -maxdepth 1 -name '*.jar' \
+    ! -name '*-sources.jar' \
+    ! -name '*-javadoc.jar' \
+    ! -name '*-shadow.jar' \
+    | head -n 1)
+
+if [[ -z "$JAR_FILE" ]]; then
+    echo "Error: no JAR found in build/libs" >&2
+    exit 1
+fi
+
+echo "==> Found $(basename "$JAR_FILE")"
+
+MOD_BASE=$(basename "$JAR_FILE" | sed -E 's/-[0-9].*//')
+rm -f "$MODS_DIR/${MOD_BASE}"-*.jar
+
+mv -f "$JAR_FILE" "$MODS_DIR/"
+
+echo "==> Installed $(basename "$JAR_FILE") to mods folder."
