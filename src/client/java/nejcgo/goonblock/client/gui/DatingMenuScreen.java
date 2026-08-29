@@ -9,6 +9,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -82,6 +83,9 @@ public class DatingMenuScreen extends Screen {
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
+        Inventory inventory = null;
+        if (minecraft.player != null) inventory = minecraft.player.getInventory();
+
         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, CHEST_BG,
                 left(), top(), 0, 0, GUI_WIDTH, GUI_HEIGHT, 256, 256);
         graphics.text(this.font, this.title, left() + 8, top() + 6, 0xFF404040, false);
@@ -89,6 +93,16 @@ public class DatingMenuScreen extends Screen {
         for (int i = 0; i < SLOT_COUNT; i++) {
             if (slots[i] != null)
                 GoonblockFunctions.renderItemIntoChestGuiSlot(graphics, slots[i], this.width, this.height, i, 6);
+        }
+
+        if (inventory != null) {
+            for (int i = 9; i < 36; i++) {
+                GoonblockFunctions.renderItemIntoInventoryGuiSlot(graphics, inventory.getItem(i), this.width, this.height, i, 6);
+            }
+
+            for (int i = 0; i < 9; i++) {
+                GoonblockFunctions.renderItemIntoHotbarGuiSlot(graphics, inventory.getItem(i), this.width, this.height, i, 6);
+            }
         }
 
         Integer hovered = GoonblockFunctions.getSlotFromMousePosition(mouseX, mouseY, this.width, this.height, 6);

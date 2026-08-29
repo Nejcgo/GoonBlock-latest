@@ -37,6 +37,22 @@ public class GoonblockFunctions {
         graphics.item(item, itemX, itemY);
     }
 
+    public static void renderItemIntoInventoryGuiSlot(GuiGraphicsExtractor graphics, ItemStack item, int guiWidth, int guiHeight, int slot, int numRows) {
+        int slotX = slot % 9;
+        int slotY = (slot - 9) / 9;
+        int itemX = (guiWidth - 176) / 2 + 8 + slotX * 18;
+        int itemY = (guiHeight - 17 - 96 - numRows * 18) / 2 + 140 + slotY * 18;
+        graphics.item(item, itemX, itemY);
+    }
+
+    public static void renderItemIntoHotbarGuiSlot(GuiGraphicsExtractor graphics, ItemStack item, int guiWidth, int guiHeight, int slot, int numRows) {
+        int slotX = slot % 9;
+        int slotY = slot / 9;
+        int itemX = (guiWidth - 176) / 2 + 8 + slotX * 18;
+        int itemY = (guiHeight - 17 - 96 - numRows * 18) / 2 + 198 + slotY * 18;
+        graphics.item(item, itemX, itemY);
+    }
+
     public static Integer getSlotFromMousePosition(double mouseX, double mouseY, int guiWidth, int guiHeight, int numRows) {
         double left = (guiWidth - 176) / 2.0 + 6;
         double top = (guiHeight - 17 - 96 - numRows * 18) / 2.0 + 17;
