@@ -24,9 +24,8 @@ public class VisualNovelManager {
             if (worldJoinTime == 0) worldJoinTime = System.currentTimeMillis();
             if (isAlreadyRunning) return;
             if (!GoonBlockConfig.hasShownFirstTimeMessage) {
-                // wait 3s like old mod for scoreboard to init
+                // wait for scoreboard
                 if (System.currentTimeMillis() - worldJoinTime < 3000) return;
-                // TODO: check Skyblock via scoreboard; for now show on any world join
                 isAlreadyRunning = true;
                 System.out.println("[GoonBlock] First-time welcome trigger");
                 Minecraft.getInstance().execute(this::showWelcomeScript);

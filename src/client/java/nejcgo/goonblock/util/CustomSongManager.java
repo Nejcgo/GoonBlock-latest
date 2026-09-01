@@ -24,7 +24,7 @@ public class CustomSongManager {
             Identifier loc = Identifier.fromNamespaceAndPath("goonblock", "custom_songs/" + songId + ".json");
             System.out.println("GoonBlock: Attempting to load internal song: " + loc);
             boolean loaded = false;
-            // 1) Try ResourceManager (works after resources are loaded)
+            // try ResourceManager
             try {
                 Minecraft mc = Minecraft.getInstance();
                 if (mc != null && mc.getResourceManager() != null) {
@@ -45,7 +45,7 @@ public class CustomSongManager {
             } catch (Exception e) {
                 System.err.println("GoonBlock: ResourceManager load failed for " + loc + ": " + e.getMessage());
             }
-            // 2) Fallback to classpath (works even before resources are reloaded, e.g. in dev and early init)
+            // fallback: classpath
             if (!loaded) {
                 try (InputStream is = CustomSongManager.class.getResourceAsStream("/assets/goonblock/custom_songs/" + songId + ".json")) {
                     if (is != null) {

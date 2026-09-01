@@ -5,6 +5,7 @@ import nejcgo.goonblock.classes.GoonBlockConfig;
 import nejcgo.goonblock.client.gui.ConfigScreen;
 import nejcgo.goonblock.client.gui.CustomSongSelect;
 import nejcgo.goonblock.client.gui.DatingMenuScreen;
+import nejcgo.goonblock.client.gui.DeltaruneFightRenderer;
 import nejcgo.goonblock.dating.RomanceableNpc;
 import nejcgo.goonblock.util.BloodRushManager;
 import nejcgo.goonblock.util.CustomSongManager;
@@ -44,7 +45,6 @@ public class GoonBlockClient implements ClientModInitializer {
 			if (pendingDatingNpc != null) {
 				if (pendingDatingTicks > 0) pendingDatingTicks--;
 				if (pendingDatingTicks == 0) {
-					// Force dating menu after server's mayor menu had time to open (overwrites it)
 					System.out.println("[GoonBlock] Auto-closing vanilla mayor menu -> opening dating for " + pendingDatingNpc.displayName);
 					client.setScreenAndShow(new DatingMenuScreen(pendingDatingNpc));
 					pendingDatingNpc = null;
@@ -98,14 +98,13 @@ public class GoonBlockClient implements ClientModInitializer {
 			if (npc != null) {
 				net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
 				final RomanceableNpc fNpc = npc;
-				// Schedule override for mayor's vanilla menu: open now + force after server packet (5 ticks)
+			// override vanilla menu
 				pendingDatingNpc = fNpc;
 				pendingDatingTicks = 5;
 				mc.execute(() -> mc.setScreenAndShow(new DatingMenuScreen(fNpc)));
 				mc.execute(() -> { if (mc.player != null) mc.player.sendSystemMessage(Component.literal("§d[GoonBlock] §7Opening dating menu for §c" + fNpc.displayName)); });
-				return InteractionResult.SUCCESS; // cancel vanilla interact; pending handler will re-open if server still sends its menu
+				return InteractionResult.SUCCESS;
 			}
-			// No match - still consume to avoid vanilla interaction when shift is held? Keep PASS so vanilla works
 			if (directName != null) System.out.println("[GoonBlock] No romanceable match for '" + directName + "'");
 			return InteractionResult.PASS;
 		});
@@ -113,7 +112,7 @@ public class GoonBlockClient implements ClientModInitializer {
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
 			dispatcher.register(ClientCommands.literal("goonblock")
 				.executes(ctx -> {
-					ctx.getSource().sendFeedback(Component.literal("§dGoonBlock §7- /goonblock <harp|vn|journal|config|dating>"));
+					ctx.getSource().sendFeedback(Component.literal("§dGoonBlock §7- /goonblock <harp|vn|journal|config|dating|deltarune>"));
 					ctx.getSource().sendFeedback(Component.literal("§7Config: " + (GoonBlockConfig.chatCategory.enableChatModification ? "§aON" : "§cOFF") + " §7Visual: " + (GoonBlockConfig.chatCategory.enableVisualNovel ? "§aON" : "§cOFF") + " §7Pronoun: " + switch(GoonBlockConfig.chatCategory.genderIndex){case 0->"Male";case 1->"Female";default->"Pet";}));
 					return 1;
 				})
@@ -139,20 +138,32 @@ public class GoonBlockClient implements ClientModInitializer {
 				}))
 				.then(ClientCommands.literal("dating").executes(ctx -> {
 					var mc = ctx.getSource().getClient();
-					// Quick test: open Elle menu
 					mc.execute(() -> mc.setScreenAndShow(new DatingMenuScreen(RomanceableNpc.findForEntityName("Elle"))));
 					return 1;
 				}))
 				.then(ClientCommands.literal("config").executes(ctx -> {
 					ctx.getSource().getClient().execute(() -> ctx.getSource().getClient().setScreenAndShow(new ConfigScreen(null)));
 					return 1;
+				}))
+				.then(ClientCommands.literal("deltarune").executes(ctx -> {
+					ctx.getSource().getClient().execute(() -> ctx.getSource().getClient().setScreenAndShow(new DeltaruneFightRenderer()));
+					return 1;
+				}))
+				.then(ClientCommands.literal("deltaruneFight").executes(ctx -> {
+					ctx.getSource().getClient().execute(() -> ctx.getSource().getClient().setScreenAndShow(new DeltaruneFightRenderer()));
+					return 1;
 				})));
+
 			dispatcher.register(ClientCommands.literal("harp").executes(ctx -> {
 				ctx.getSource().getClient().execute(() -> ctx.getSource().getClient().setScreenAndShow(new CustomSongSelect()));
 				return 1;
 			}));
 			dispatcher.register(ClientCommands.literal("goonblockconfig").executes(ctx -> {
 				ctx.getSource().getClient().execute(() -> ctx.getSource().getClient().setScreenAndShow(new ConfigScreen(null)));
+				return 1;
+			}));
+			dispatcher.register(ClientCommands.literal("deltarune").executes(ctx -> {
+				ctx.getSource().getClient().execute(() -> ctx.getSource().getClient().setScreenAndShow(new DeltaruneFightRenderer()));
 				return 1;
 			}));
 		});

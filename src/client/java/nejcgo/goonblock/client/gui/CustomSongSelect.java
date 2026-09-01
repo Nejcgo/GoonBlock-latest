@@ -28,7 +28,7 @@ public class CustomSongSelect extends Screen {
     @Override
     protected void init() {
         super.init();
-        // Lazy reload: ResourceManager may not have been ready at startup, so ensure songs are loaded when GUI opens
+        // ensure songs loaded
         if (CustomSongManager.getAllSongs().isEmpty()) {
             CustomSongManager.loadAllSongs();
         }

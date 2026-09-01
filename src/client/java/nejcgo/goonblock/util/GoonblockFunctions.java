@@ -4,6 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemLore;
 
@@ -11,6 +13,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GoonblockFunctions {
+
+        public static Identifier getPlayerSkin(Minecraft mc) {
+            if (mc.player != null) {
+                return mc.player.getSkin().body().id();
+            }
+            return null;
+        }
+
 
     public static Component sendChatMessage(Minecraft mc, String messageString) {
         if (mc.player == null) return null;

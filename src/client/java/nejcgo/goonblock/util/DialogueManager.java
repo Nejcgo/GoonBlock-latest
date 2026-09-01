@@ -9,7 +9,6 @@ public class DialogueManager {
     public static void initialize() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (activeDialogueId != null) {
-                // tick active dialogue if needed
             }
         });
     }
@@ -18,7 +17,6 @@ public class DialogueManager {
         if (script == null) return;
         activeDialogueId = script.id;
         System.out.println("[GoonBlock] Starting dialogue: " + script.id);
-        // TODO: open DialogueRenderer screen
     }
 
     public static void stopDialogue() { activeDialogueId = null; }

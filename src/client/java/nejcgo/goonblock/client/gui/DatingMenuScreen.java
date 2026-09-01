@@ -57,8 +57,7 @@ public class DatingMenuScreen extends Screen {
                 "§7Affection: §d" + hearts + "§7/§d10 §c❤",
                 "§7Heart events every §d2 §7hearts.");
 
-        // slots 10-16: 7 visible hearts, scaled from 0-10
-        int filled = Math.round(hearts * 7f / 10f);   // or Math.min(hearts, 7) if you prefer 1:1 up to 7
+        int filled = Math.round(hearts * 7f / 10f);
         for (int i = 0; i < 7; i++) {
             boolean full = i < filled;
             slots[10 + i] = stack(

@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.chat.Component;
@@ -20,7 +21,7 @@ public class ScriptRenderer extends Screen {
     private int currentPageIndex = 0;
     private Identifier sprite;
     private long startTime;
-    private int phase = 0; // 0 slide-in, 1 script
+    private int phase = 0;
 
     private final double transitionLength = 800;
     private final Identifier textBox = Identifier.fromNamespaceAndPath("goonblock", "textures/gui/visual/textBox.png");
@@ -37,7 +38,7 @@ public class ScriptRenderer extends Screen {
     private boolean isPageFinished = false;
 
     private final Random random = new Random();
-    private final String soundEffect = "random.orb"; // 1.8.9 name; mapped to minecraft:entity.experience_orb.pickup in modern, keep fallback
+    private final String soundEffect = "random.orb";
 
     public ScriptRenderer(Script script) {
         super(Component.literal("Visual Novel"));
@@ -62,7 +63,7 @@ public class ScriptRenderer extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        // smoother fading overlay: alpha eases with transition
+        // fade overlay
         double elapsed = System.currentTimeMillis() - startTime;
         double prog = Math.min(1.0, elapsed / transitionLength);
         double eased = easeOutBack(prog);
@@ -71,20 +72,17 @@ public class ScriptRenderer extends Screen {
 
         if (phase == 0) {
             int y = (this.height / 2) + 280 - (int) (eased * 200);
-            // fade textBox in with same eased alpha - use blit then overlay with transparent fill to fake fade (since blit has no alpha param)
-            graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, textBox, (this.width - textBoxWidth) / 2, y, 0, 0, textBoxWidth, textBoxHeight, textBoxWidth, textBoxHeight);
-            // subtle white fade overlay that fades out as eased approaches 1
+            graphics.blit(RenderPipelines.GUI_TEXTURED, textBox, (this.width - textBoxWidth) / 2, y, 0, 0, textBoxWidth, textBoxHeight, textBoxWidth, textBoxHeight);
             int fadeAlpha = (int) ((1.0 - eased) * 120);
             if (fadeAlpha > 0) graphics.fill((this.width - textBoxWidth) / 2, y, (this.width + textBoxWidth) / 2, y + textBoxHeight, (fadeAlpha << 24) | 0xFFFFFF);
         } else if (phase == 1) {
-            graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, this.width / 2 - 63, this.height / 2 - 40, 0, 0, 126, 221, 126, 221);
-            graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, textBox, (this.width - textBoxWidth) / 2, this.height / 2 + 80, 0, 0, textBoxWidth, textBoxHeight, textBoxWidth, textBoxHeight);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, sprite, this.width / 2 - 63, this.height / 2 - 40, 0, 0, 126, 221, 126, 221);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, textBox, (this.width - textBoxWidth) / 2, this.height / 2 + 80, 0, 0, textBoxWidth, textBoxHeight, textBoxWidth, textBoxHeight);
 
             if (fullTextForPage != null) {
                 float tx = (float) (this.width - textBoxWidth) / 2 + 48;
                 float ty = (float) this.height / 2 + 100;
                 String toRender = visibleText != null && !visibleText.isEmpty() ? visibleText : (phase == 1 && tickCounter == 0 ? "" : fullTextForPage);
-                // Fallback: if still empty due to early tick, show at least first chars or full text for debugging
                 if (toRender.isEmpty() && fullTextForPage != null && !fullTextForPage.isEmpty() && isPageFinished) toRender = fullTextForPage;
                 if (!toRender.isEmpty()) {
                     long pageTime = System.currentTimeMillis() - startTime - (long) transitionLength;
@@ -92,12 +90,8 @@ public class ScriptRenderer extends Screen {
                     if (textAlpha < 0) textAlpha = 1.0f;
                     int alpha = (int) (textAlpha * 255);
                     int color = (alpha << 24) | 0xFFFFFF;
-                    // Use String variant so § codes are parsed by Font directly (more reliable than Component.literal)
-                    // Manual word wrap using font.split on Component but then render each line as string
-                    // Split via font: use Component.literal and then render each FormattedCharSequence - keep § handling via raw string fallback
                     var lines = this.font.split(Component.literal(toRender), 264);
                     if (lines.isEmpty()) {
-                        // fallback
                         graphics.text(this.font, toRender, (int) tx, (int) ty, color, true);
                     } else {
                         for (var line : lines) {
@@ -111,7 +105,6 @@ public class ScriptRenderer extends Screen {
                     int hintColor = (hintAlpha << 24) | 0xAAAAAA;
                     graphics.text(this.font, Component.literal("§7[Click to continue]"), this.width / 2, this.height / 2 + 160, hintColor, false);
                 }
-                // Debug: if fullTextForPage is null, show error
                 if (fullTextForPage == null) {
                     graphics.text(this.font, Component.literal("§c[No text: null]"), (this.width - textBoxWidth) / 2 + 48, this.height / 2 + 110, 0xFF5555, false);
                 }
@@ -130,7 +123,7 @@ public class ScriptRenderer extends Screen {
             tickCounter++;
             if (tickCounter >= TICKS_PER_CHARACTER) {
                 tickCounter = 0;
-                // slight pauses
+                // typewriter pauses
                 if (characterIndex > 0 && characterIndex <= fullTextForPage.length()) {
                     String prefix = fullTextForPage.substring(0, characterIndex);
                     if (prefix.endsWith(" ")) { tickCounter = -1; charCounter++; }

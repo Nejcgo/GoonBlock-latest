@@ -14,7 +14,6 @@ public class RomanceableNpc {
         this.matchSubstring = matchSubstring;
     }
 
-    // For now only mayors + Elle
     public static final List<RomanceableNpc> ALL = Arrays.asList(
         new RomanceableNpc("aatrox", "Aatrox", "Aatrox"),
         new RomanceableNpc("cole", "Cole", "Cole"),
